@@ -1,0 +1,8 @@
+{
+  "description": "Qafla e Samar permanent web portal for Umrah Hajj hotels tickets bookings admin partner",
+  "entry": "client/dist/index.html",
+  "name": "Qafla e Samar Portal",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "qafla-e-samar-portal"
+}

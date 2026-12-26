@@ -1,0 +1,356 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px; --text-xs--line-height: 16px;
+  --text-sm: 14px; --text-sm--line-height: 21px;
+  --text-base: 16px; --text-base--line-height: 26px;
+  --text-lg: 18px; --text-lg--line-height: 28px;
+  --text-xl: 20px; --text-xl--line-height: 28px;
+  --text-2xl: 24px; --text-2xl--line-height: 32px;
+  --text-3xl: 30px; --text-3xl--line-height: 37px;
+  --text-4xl: 37px; --text-4xl--line-height: 43px;
+  --text-5xl: 50px; --text-5xl--line-height: 55px;
+  --text-6xl: 64px; --text-6xl--line-height: 67px;
+}
+
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-muted: #f8f6f9;
+  --surface-warm: #fbf8f1;
+  --text: #2b1b38;
+  --dim: #625a6b;
+  --border: #e6dfeb;
+  --accent: #d4af37;
+  --on-accent: #2b1b38;
+  --violet: #2b1b38;
+  --violet-deep: #1d1226;
+  --violet-soft: #3d254c;
+  --gold: #d4af37;
+  --gold-light: #e9cf7a;
+  --gold-dark: #826514;
+  --radius: 16px;
+  --shadow-card: 0 14px 38px rgba(43, 27, 56, 0.08);
+  --shadow-lift: 0 24px 54px rgba(43, 27, 56, 0.15);
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface-muted);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  overflow-x: clip;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.font-brand { font-family: "Cinzel", Georgia, serif; letter-spacing: 0.04em; }
+.font-display { font-family: "Playfair Display", Georgia, serif; letter-spacing: -0.01em; }
+
+::selection { background: var(--gold); color: var(--violet-deep); }
+
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2.75rem;
+  }
+  a, button, input, select, textarea, summary { -webkit-tap-highlight-color: transparent; }
+  :focus-visible {
+    outline: 3px solid rgba(212, 175, 55, 0.85);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  img { user-select: none; }
+}
+
+/* Subtle Islamic geometric lattice, drawn with gradients (decorative only) */
+.pattern-lattice {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(212, 175, 55, 0.16) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+.pattern-lattice-light {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(43, 27, 56, 0.07) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+/* ============ Animation system (user end) ============ */
+:root { --ease-out: cubic-bezier(0.22, 1, 0.36, 1); }
+
+/* Hero slideshow: crossfade + slow Ken Burns (alternating direction) */
+.hero-slide { transition: opacity 1200ms ease; will-change: opacity, transform; }
+.hero-slide-active { animation: kenburns 7.5s ease-out forwards; }
+.hero-slide-active-alt { animation: kenburnsAlt 7.5s ease-out forwards; }
+@keyframes kenburns { from { transform: scale(1.1) translateY(-1.2%); } to { transform: scale(1.01) translateY(0); } }
+@keyframes kenburnsAlt { from { transform: scale(1.01) translateX(-1%); } to { transform: scale(1.1) translateX(1%); } }
+.hero-caption { animation: captionIn 700ms var(--ease-out) both; }
+@keyframes captionIn { from { opacity: 0; transform: translateY(10px); letter-spacing: 0.34em; } to { opacity: 1; transform: none; } }
+.hero-progress { transform-origin: left; animation: heroProgress 5.6s linear forwards; }
+@keyframes heroProgress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Page-hero copy stagger */
+.hero-copy > * { animation: riseIn 800ms var(--ease-out) both; }
+.hero-copy > *:nth-child(1) { animation-delay: 40ms; }
+.hero-copy > *:nth-child(2) { animation-delay: 130ms; }
+.hero-copy > *:nth-child(3) { animation-delay: 230ms; }
+.hero-copy > *:nth-child(4) { animation-delay: 340ms; }
+.hero-copy > *:nth-child(5) { animation-delay: 450ms; }
+@keyframes riseIn { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+
+/* Scroll reveal variants. Resting state stays visible (no-JS / audit safe);
+   the entrance animation plays once the element enters the viewport. */
+.reveal { opacity: 1; }
+.reveal-visible { animation: revealUp 780ms var(--ease-out) both; }
+.reveal-left.reveal-visible { animation-name: revealLeft; }
+.reveal-right.reveal-visible { animation-name: revealRight; }
+.reveal-zoom.reveal-visible { animation-name: revealZoom; }
+@keyframes revealUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+@keyframes revealLeft { from { opacity: 0; transform: translateX(-34px); } to { opacity: 1; transform: none; } }
+@keyframes revealRight { from { opacity: 0; transform: translateX(34px); } to { opacity: 1; transform: none; } }
+@keyframes revealZoom { from { opacity: 0; transform: scale(0.94) translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* Staggered grid entrance (catalog filter/sort/tab changes re-run it) */
+.stagger-item { animation: revealUp 640ms var(--ease-out) both; }
+
+/* View (page) transition */
+.view-enter { animation: viewIn 520ms var(--ease-out) both; }
+@keyframes viewIn { from { opacity: 0; transform: translateY(16px) scale(0.998); } to { opacity: 1; transform: none; } }
+
+/* Modal + menu, with exit states */
+.modal-backdrop { animation: fadeIn 260ms ease both; }
+.modal-backdrop.closing { animation: fadeOut 230ms ease both; }
+.modal-panel { animation: sheetUp 420ms var(--ease-out) both; }
+.modal-panel.closing { animation: sheetDown 230ms ease both; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
+@keyframes sheetUp { from { opacity: 0; transform: translateY(40px) scale(0.985); } to { opacity: 1; transform: none; } }
+@keyframes sheetDown { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(28px) scale(0.99); } }
+.menu-panel { animation: menuIn 340ms var(--ease-out) both; transform-origin: top; }
+.menu-item { animation: menuItemIn 420ms var(--ease-out) both; }
+@keyframes menuIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+@keyframes menuItemIn { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
+
+/* Success check pop + ring draw */
+.success-pop { animation: successPop 560ms var(--ease-out) both; }
+@keyframes successPop { 0% { opacity: 0; transform: scale(0.5); } 60% { transform: scale(1.12); } 100% { opacity: 1; transform: scale(1); } }
+.result-pop { animation: revealZoom 520ms var(--ease-out) both; }
+
+/* Form error shake */
+.shake { animation: shake 420ms ease both; }
+@keyframes shake { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
+
+/* Spinner for pending buttons */
+.spinner { width: 16px; height: 16px; flex: none; border-radius: 999px; border: 2.5px solid currentColor; border-top-color: transparent; animation: spin 700ms linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Button shine sweep */
+.btn-shine { position: relative; overflow: hidden; isolation: isolate; }
+.btn-shine::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,0.55) 50%, transparent 70%);
+  transform: translateX(-130%) skewX(-12deg); transition: transform 650ms var(--ease-out);
+}
+.btn-shine:hover::after, .btn-shine:focus-visible::after { transform: translateX(130%) skewX(-12deg); }
+
+/* Image cards */
+.img-zoom img { transition: transform 950ms var(--ease-out), filter 950ms ease; }
+.img-zoom:hover img, .img-zoom:focus-visible img { transform: scale(1.07); }
+.card-lift { transition: transform 380ms var(--ease-out), box-shadow 380ms ease, border-color 380ms ease; }
+.card-lift:hover { transform: translateY(-6px); box-shadow: var(--shadow-lift); border-color: rgba(212, 175, 55, 0.55); }
+.card-lift:active { transform: translateY(-2px) scale(0.995); }
+.img-fade { animation: fadeIn 900ms ease both; }
+
+/* Smooth accordion (grid-rows technique) */
+.accordion-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 460ms var(--ease-out); }
+.accordion-body.open { grid-template-rows: 1fr; }
+.accordion-inner { overflow: hidden; min-height: 0; opacity: 0; transform: translateY(-4px); transition: opacity 380ms ease, transform 460ms var(--ease-out); }
+.accordion-body.open .accordion-inner { opacity: 1; transform: none; }
+
+/* Services marquee */
+.marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee-track { display: flex; width: max-content; animation: marquee 30s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* Skeleton shimmer */
+.skeleton { position: relative; overflow: hidden; background: #efeaf3; }
+.skeleton::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(100deg, transparent 25%, rgba(255,255,255,0.75) 50%, transparent 75%);
+  transform: translateX(-100%); animation: shimmer 1.5s ease-in-out infinite;
+}
+@keyframes shimmer { to { transform: translateX(100%); } }
+.skeleton-dark { background: rgba(255,255,255,0.14); }
+.skeleton-dark::after { background: linear-gradient(100deg, transparent 25%, rgba(255,255,255,0.28) 50%, transparent 75%); }
+
+/* WhatsApp float: entrance + soft pulse ring */
+.wa-float { animation: waIn 700ms var(--ease-out) 900ms both; }
+@keyframes waIn { from { opacity: 0; transform: translateY(26px) scale(0.7); } 60% { transform: translateY(-4px) scale(1.06); } to { opacity: 1; transform: none; } }
+.wa-ring::before {
+  content: ""; position: absolute; inset: 0; border-radius: 999px;
+  border: 2px solid rgba(37, 211, 102, 0.65); animation: waPulse 2.6s ease-out infinite; pointer-events: none;
+}
+@keyframes waPulse { 0% { transform: scale(1); opacity: 0.8; } 70% { transform: scale(1.55); opacity: 0; } 100% { transform: scale(1.55); opacity: 0; } }
+
+/* Bottom-nav active icon pop */
+.nav-pop { animation: navPop 420ms var(--ease-out) both; }
+@keyframes navPop { 0% { transform: translateY(3px) scale(0.85); } 60% { transform: translateY(-2px) scale(1.15); } 100% { transform: none; } }
+
+/* Ticket route dashes drift */
+.route-dash { background-image: linear-gradient(90deg, var(--gold) 55%, transparent 45%); background-size: 14px 2px; background-repeat: repeat-x; animation: routeDrift 1.4s linear infinite; }
+@keyframes routeDrift { to { background-position-x: 14px; } }
+
+/* Gold rule with centre diamond; grows in when revealed */
+.gold-rule { display: flex; align-items: center; gap: 10px; }
+.gold-rule::before, .gold-rule::after {
+  content: ""; height: 1px; flex: 1;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.75), transparent);
+}
+.gold-rule > span { width: 7px; height: 7px; transform: rotate(45deg); background: var(--gold); flex: none; }
+.reveal-visible .gold-rule, .hero-copy .gold-rule { animation: ruleGrow 900ms var(--ease-out) both; }
+@keyframes ruleGrow { from { transform: scaleX(0.2); opacity: 0; } to { transform: scaleX(1); opacity: 1; } }
+
+/* Header shrink + scroll progress */
+.header-shell { transition: box-shadow 300ms ease; }
+.topbar-collapse { max-height: 3rem; overflow: hidden; transition: max-height 380ms var(--ease-out), opacity 300ms ease; }
+.topbar-collapse.collapsed { max-height: 0; opacity: 0; }
+.scroll-progress { transform-origin: left; transition: transform 90ms linear; }
+
+
+/* ============ Animation system: every page (2026-12-26) ============ */
+/* Page-hero copy: sixth child (gold rule) joins the stagger */
+.hero-copy > *:nth-child(6) { animation-delay: 550ms; }
+
+/* Eyebrow diamond gently pulses on every section heading */
+.eyebrow-diamond { animation: diamondPulse 3.4s ease-in-out infinite; }
+@keyframes diamondPulse {
+  0%, 100% { transform: rotate(0deg) scale(1); opacity: 1; }
+  50% { transform: rotate(90deg) scale(1.25); opacity: 0.75; }
+}
+
+/* Gold underline that grows in under section headings (plays on scroll-reveal) */
+.head-line { transform-origin: left; }
+.reveal-visible .head-line, .panel-enter .head-line, .result-pop .head-line {
+  animation: headLine 900ms var(--ease-out) 140ms both;
+}
+@keyframes headLine { from { transform: scaleX(0); opacity: 0; } to { transform: scaleX(1); opacity: 1; } }
+
+/* Floating decorative diamonds / medallions on heroes and dark bands */
+.float-slow { animation: floatSlow 6s ease-in-out infinite; }
+.float-slower { animation: floatSlow 9s ease-in-out -3s infinite; }
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+.float-soft { animation: floatSoft 7s ease-in-out infinite; }
+@keyframes floatSoft { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+/* Slowly drifting lattice + panning gradient on dark bands */
+.drift-lattice { animation: latticeDrift 26s linear infinite; }
+@keyframes latticeDrift { from { background-position: 0 0; } to { background-position: 44px 44px; } }
+.gradient-pan { background-size: 190% 190%; animation: gradientPan 10s ease-in-out infinite alternate; }
+@keyframes gradientPan { from { background-position: 0% 40%; } to { background-position: 100% 60%; } }
+
+/* Scroll cue at the foot of heroes */
+.scroll-cue { animation: cueBounce 2.1s ease-in-out infinite; }
+@keyframes cueBounce { 0%, 100% { transform: translateY(0); opacity: 0.65; } 50% { transform: translateY(7px); opacity: 1; } }
+
+/* Panel / tab-content entrance (admin tabs, partner desk, editors) */
+.panel-enter { animation: panelIn 500ms var(--ease-out) both; }
+@keyframes panelIn { from { opacity: 0; transform: translateY(18px) scale(0.996); } to { opacity: 1; transform: none; } }
+
+/* Notice + status pill pops */
+.notice-pop { animation: noticeIn 440ms var(--ease-out) both; }
+@keyframes noticeIn { from { opacity: 0; transform: translateY(-10px) scale(0.99); } to { opacity: 1; transform: none; } }
+.pill-pop { display: inline-block; animation: pillPop 480ms var(--ease-out) both; }
+@keyframes pillPop { 0% { opacity: 0; transform: scale(0.7); } 60% { transform: scale(1.14); } 100% { opacity: 1; transform: scale(1); } }
+.chip-active { animation: pillPop 420ms var(--ease-out) both; }
+.tab-active-pop { animation: pillPop 420ms var(--ease-out) both; }
+.count-change { display: inline-block; animation: countPop 420ms var(--ease-out) both; }
+@keyframes countPop { 0% { transform: translateY(4px) scale(0.85); opacity: 0; } 100% { transform: none; opacity: 1; } }
+
+/* Filter toolbars rise in on page entry */
+.toolbar-enter { animation: revealUp 680ms var(--ease-out) both; }
+
+/* Form fields ease in wherever a form appears */
+.field-enter { animation: fieldIn 520ms var(--ease-out) both; }
+@keyframes fieldIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* Checklist ticks pop in one by one; step arrows nudge forward */
+.check-pop { animation: checkPop 520ms var(--ease-out) both; }
+@keyframes checkPop { 0% { opacity: 0; transform: scale(0.4) rotate(-30deg); } 65% { transform: scale(1.18) rotate(6deg); } 100% { opacity: 1; transform: none; } }
+.step-arrow { animation: arrowNudge 1.9s ease-in-out infinite; }
+@keyframes arrowNudge { 0%, 100% { transform: translateX(0); opacity: 0.55; } 50% { transform: translateX(5px); opacity: 1; } }
+
+/* Icon chips bob on card hover */
+.group-bob { transition: transform 380ms var(--ease-out); }
+.group:hover .group-bob, .group:focus-visible .group-bob { transform: translateY(-4px) rotate(-5deg) scale(1.06); }
+
+/* Footer / list links slide toward the gold */
+.link-slide { display: inline-block; transition: transform 300ms var(--ease-out), color 300ms ease; }
+.link-slide:hover, .link-slide:focus-visible { transform: translateX(5px); }
+
+/* Rotating dashed ring around logo medallions */
+.logo-ring { animation: ringSpin 26s linear infinite; }
+@keyframes ringSpin { to { transform: rotate(360deg); } }
+
+/* Live / current-step pulse dot */
+.pulse-dot { position: relative; }
+.pulse-dot::after {
+  content: ""; position: absolute; inset: 0; border-radius: 999px;
+  border: 2px solid rgba(212, 175, 55, 0.8); animation: waPulse 2.2s ease-out infinite; pointer-events: none;
+}
+
+/* Animated bars (admin status breakdown, booking progress timeline) */
+.bar-anim { transform-origin: left; animation: barGrow 950ms var(--ease-out) both; }
+@keyframes barGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Marquee diamonds slowly spin */
+.diamond-spin { animation: diamondSpin 5s linear infinite; }
+@keyframes diamondSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* Ticket plane glides along its route */
+.plane-glide { display: inline-block; animation: planeGlide 2.6s ease-in-out infinite; }
+@keyframes planeGlide { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 50% { transform: translate(6px, -3px) rotate(6deg); } }
+
+/* Success ring breathes once it pops */
+.success-ring { animation: successPop 560ms var(--ease-out) both, ringBreathe 2.4s ease-in-out 600ms infinite; }
+@keyframes ringBreathe {
+  0%, 100% { box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.12); }
+  50% { box-shadow: 0 0 0 9px rgba(16, 185, 129, 0.05); }
+}
+
+/* No-results dashed frame breathes */
+.border-breathe { animation: borderBreathe 2.8s ease-in-out infinite; }
+@keyframes borderBreathe {
+  0%, 100% { border-color: rgba(212, 175, 55, 0.45); }
+  50% { border-color: rgba(212, 175, 55, 0.95); }
+}
+
+/* WhatsApp float label slides out on desktop hover */
+.wa-label {
+  opacity: 0; transform: translateX(10px); pointer-events: none;
+  transition: opacity 320ms ease, transform 380ms var(--ease-out);
+}
+.group:hover .wa-label, .group:focus-visible .wa-label { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .marquee-track { animation: none; transform: none; flex-wrap: wrap; width: auto; }
+  .wa-ring::before, .skeleton::after, .btn-shine::after, .pulse-dot::after { display: none; }
+  .wa-label { opacity: 1; transform: none; }
+  .hero-slide-active, .hero-slide-active-alt { animation: none; }
+  .accordion-inner { opacity: 1; transform: none; }
+}
