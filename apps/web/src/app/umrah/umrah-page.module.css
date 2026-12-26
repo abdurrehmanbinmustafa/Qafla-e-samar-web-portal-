@@ -1,0 +1,18 @@
+.page { background: #fff; color: #2b1b38; }
+.hero { align-items: center; background: #2b1b38; color: #fff; display: flex; min-height: 390px; overflow: hidden; position: relative; }
+.heroImage,.heroOverlay { inset: 0; position: absolute; }
+.heroImage img { object-fit: cover; object-position: center 52%; }
+.heroOverlay { background: linear-gradient(90deg,rgba(31,19,42,.95),rgba(43,27,56,.75) 53%,rgba(43,27,56,.24)),linear-gradient(0deg,rgba(25,16,33,.34),transparent 65%); }
+.heroInner { margin: 0 auto; max-width: 1200px; padding: 4.75rem 2rem 5rem; position: relative; width: 100%; z-index: 1; }
+.heroEyebrow,.sectionEyebrow { color: #f1d977; font-size: .68rem; font-weight: 800; letter-spacing: .15em; margin: 0 0 .75rem; text-transform: uppercase; }
+.hero h1 { color: #fff; font-family: var(--font-display); font-size: 3.4rem; font-weight: 700; line-height: 1.12; margin: 0; max-width: 14ch; }
+.heroInner > p:not(.heroEyebrow) { color: rgba(255,255,255,.78); font-size: .92rem; line-height: 1.7; margin: .95rem 0 0; max-width: 38rem; }
+.heroLink { align-items: center; background: #d4af37; border: 1px solid #d4af37; border-radius: 4px; color: #2b1b38; display: inline-flex; font-size: .75rem; font-weight: 800; gap: .7rem; margin-top: 1.4rem; min-height: 2.8rem; padding: .65rem .9rem; text-decoration: none; transition: background-color 160ms ease,transform 160ms ease; }
+.heroLink:hover { background: #e3c65c; transform: translateY(-1px); }
+.heroCaption { border-top: 1px solid rgba(255,255,255,.25); bottom: 1rem; color: rgba(255,255,255,.68); font-size: .58rem; font-weight: 700; left: 50%; letter-spacing: .14em; max-width: 1168px; padding-top: .6rem; position: absolute; transform: translateX(-50%); width: calc(100% - 4rem); }
+.catalog { margin: 0 auto; max-width: 1280px; padding: 3.5rem 2rem 5rem; }
+.catalogHeading { align-items: end; display: flex; gap: 2rem; justify-content: space-between; margin: 0 auto 1.7rem; max-width: 1200px; }
+.sectionEyebrow { color: #92751e; margin-bottom: .45rem; }
+.catalogHeading h2 { color: #2b1b38; font-family: var(--font-display); font-size: 2rem; line-height: 1.2; margin: 0; }
+.catalogHeading > p { color: #716a78; font-size: .78rem; line-height: 1.6; margin: 0 0 .2rem; max-width: 23rem; text-align: right; }
+@media (max-width: 760px) { .hero { min-height: 360px; } .heroInner { padding: 4rem 1.35rem 4.5rem; } .hero h1 { font-size: 2.6rem; } .heroCaption { width: calc(100% - 2.7rem); } .catalog { padding: 2.4rem 1rem 3.5rem; } .catalogHeading { align-items: flex-start; flex-direction: column; gap: .55rem; } .catalogHeading h2 { font-size: 1.75rem; } .catalogHeading > p { text-align: left; } }

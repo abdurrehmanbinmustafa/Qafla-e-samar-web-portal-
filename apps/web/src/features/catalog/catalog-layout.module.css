@@ -1,0 +1,7 @@
+.page { background: #fff; color: #2b1b38; }
+.catalog { margin: 0 auto; max-width: 1280px; padding: 3rem 2rem 5rem; }
+.heading { align-items: end; display: flex; gap: 2rem; justify-content: space-between; margin: 0 auto 1.5rem; max-width: 1200px; }
+.eyebrow { color: #92751e; font-size: .64rem; font-weight: 800; letter-spacing: .13em; margin: 0 0 .45rem; text-transform: uppercase; }
+.heading h2 { color: #2b1b38; font-family: var(--font-display); font-size: 1.9rem; line-height: 1.2; margin: 0; }
+.heading > p { color: #716a78; font-size: .77rem; line-height: 1.6; margin: 0 0 .2rem; max-width: 24rem; text-align: right; }
+@media (max-width: 760px) { .catalog { padding: 2.25rem 1rem 3.5rem; } .heading { align-items: flex-start; flex-direction: column; gap: .5rem; } .heading > p { text-align: left; } .heading h2 { font-size: 1.7rem; } }

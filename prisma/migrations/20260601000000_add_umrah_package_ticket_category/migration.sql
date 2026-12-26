@@ -1,0 +1,1 @@
+ALTER TYPE "TicketCategory" ADD VALUE 'UMRAH_PACKAGE';

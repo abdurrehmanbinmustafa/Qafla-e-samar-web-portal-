@@ -1,0 +1,45 @@
+.form { display: grid; gap: 1rem; }
+.fields { display: grid; gap: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.field { color: #514958; display: grid; font-size: .72rem; font-weight: 700; gap: .42rem; min-width: 0; }
+.fields > :global(.ui-field) { color: #514958; font-size: .72rem; font-weight: 700; gap: .42rem; min-width: 0; }
+.fields > :global(.ui-field) input { background: #fbfafc; border: 1px solid #e1dbe6; border-radius: 6px; color: #2b1b38; font: 400 .85rem/1.5 var(--font-body); letter-spacing: 0; min-height: 3rem; padding: .7rem .8rem; transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease; width: 100%; }
+.fields > :global(.ui-field) input:hover { border-color: #b5a8bf; }
+.fields > :global(.ui-field) input:focus-visible { background: #fff; border-color: #c39c24; box-shadow: 0 0 0 3px rgba(212,175,55,.18); outline: none; }
+.fields > :global(.ui-field) input[aria-invalid="true"] { border-color: #b3382c; }
+.fields > :global(.ui-field) small { color: #817986; font-size: .67rem; font-weight: 500; line-height: 1.45; }
+.fields > :global(.ui-field) .ui-field-error small { color: #a62e24; font-weight: 700; }
+.field input:not([type="file"]), .field select, .field textarea { appearance: none; background: #fbfafc; border: 1px solid #e1dbe6; border-radius: 6px; color: #2b1b38; font: 400 .85rem/1.5 var(--font-body); letter-spacing: 0; min-height: 3rem; padding: .7rem .8rem; transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease; width: 100%; }
+.field select { cursor: pointer; }
+.field textarea { min-height: 8rem; resize: vertical; }
+.field input:not([type="file"]):hover, .field select:hover, .field textarea:hover { border-color: #b5a8bf; }
+.field input:not([type="file"]):focus-visible, .field select:focus-visible, .field textarea:focus-visible, .fileControl:focus-within { background: #fff; border-color: #c39c24; box-shadow: 0 0 0 3px rgba(212,175,55,.18); outline: none; }
+.field input::placeholder, .field textarea::placeholder { color: #978f9c; }
+.fieldError input:not([type="file"]), .fieldError select, .fieldError textarea, .fileField.fieldError .fileControl { border-color: #b3382c; }
+.field small { color: #817986; font-size: .67rem; font-weight: 500; line-height: 1.45; }
+.field .errorText, .fieldError > small:last-child { color: #a62e24; font-weight: 700; }
+.fileField { min-width: 0; }
+.fileControl { align-items: center; background: #fbfafc; border: 1px solid #e1dbe6; border-radius: 6px; display: flex; gap: .7rem; min-height: 3rem; min-width: 0; padding: .35rem .5rem; position: relative; transition: border-color 160ms ease, box-shadow 160ms ease; }
+.fileControl input { cursor: pointer; height: 100%; inset: 0; opacity: 0; position: absolute; width: 100%; }
+.fileButton { background: #eeeaf1; border: 1px solid #dcd5e1; border-radius: 4px; color: #2b1b38; flex: 0 0 auto; font-size: .67rem; font-weight: 800; padding: .48rem .58rem; }
+.fileName { color: #817986; font-size: .67rem; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.messageField { grid-column: 1 / -1; }
+.submitError { background: #fff4f2; border-left: 3px solid #b3382c; border-radius: 4px; color: #a62e24; font-size: .75rem; line-height: 1.55; margin: 0; padding: .75rem .85rem; }
+.submitButton, .statusLink { align-items: center; background: linear-gradient(110deg, #d4af37, #e3c65c); border: 1px solid #c39c24; border-radius: 6px; box-shadow: 0 8px 20px rgba(146,117,30,.14); color: #2b1b38; cursor: pointer; display: flex; font: 800 .82rem/1.3 var(--font-body); justify-content: space-between; min-height: 3.25rem; padding: .8rem 1rem; text-decoration: none; transition: background 160ms ease, box-shadow 160ms ease, transform 160ms ease; width: 100%; }
+.submitButton:hover:not(:disabled), .statusLink:hover { background: #e9d27a; box-shadow: 0 10px 24px rgba(146,117,30,.22); transform: translateY(-1px); }
+.submitButton:focus-visible, .secondaryButton:focus-visible, .statusLink:focus-visible, .previewDetails summary:focus-visible { outline: 2px solid #92751e; outline-offset: 3px; }
+.submitButton:disabled { cursor: wait; opacity: .72; }
+.privacyNote { color: #817986; font-size: .67rem; line-height: 1.5; margin: -.35rem 0 0; text-align: center; }
+.statusPanel { background: linear-gradient(145deg, #fff, #f8f6f9); border: 1px solid #e8e2ec; border-left: 3px solid #d4af37; border-radius: 8px; display: grid; gap: .7rem; padding: 1.25rem; }
+.statusMark { align-items: center; background: rgba(212,175,55,.17); border-radius: 50%; color: #806314; display: inline-flex; font-size: .67rem; font-weight: 800; height: 2.5rem; justify-content: center; width: 2.5rem; }
+.statusApproved { background: #e5f1e8; color: #356b4c; }
+.formEyebrow { color: #92751e; font-size: .65rem; font-weight: 800; letter-spacing: .13em; margin: 0; text-transform: uppercase; }
+.statusPanel h3 { color: #2b1b38; font-family: var(--font-display); font-size: 1.45rem; line-height: 1.25; margin: 0; }
+.statusReference, .statusCopy { color: #716a78; font-size: .8rem; line-height: 1.6; margin: 0; }
+.statusReference strong { color: #2b1b38; }
+.statusLink { margin-top: .25rem; }
+.secondaryButton { background: #fff; border: 1px solid #dcd5e1; border-radius: 5px; color: #2b1b38; cursor: pointer; font: 700 .77rem/1.3 var(--font-body); min-height: 2.8rem; padding: .7rem .9rem; }
+.previewDetails { border-top: 1px solid #e8e2ec; color: #62596a; font-size: .75rem; margin-top: .35rem; padding-top: .75rem; }
+.previewDetails summary { color: #2b1b38; cursor: pointer; font-weight: 800; }
+.previewDetails pre { background: #f1edf3; border-radius: 5px; color: #514958; font: 400 .72rem/1.6 var(--font-body); margin: .7rem 0; overflow-wrap: anywhere; padding: .8rem; white-space: pre-wrap; }
+.previewDetails small { color: #817986; }
+@media (max-width: 760px) { .fields { grid-template-columns: 1fr; } .messageField { grid-column: auto; } }

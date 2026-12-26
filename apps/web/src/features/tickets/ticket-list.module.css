@@ -1,0 +1,84 @@
+.workspace { display: grid; gap: 1rem; }
+.toolbar { align-items: center; border-bottom: 1px solid #e9e3ed; display: flex; justify-content: space-between; min-height: 3rem; padding-bottom: .65rem; }
+.toolbar p { color: #716a78; font-size: .78rem; margin: 0; }
+.toolbar strong { color: #2b1b38; font-size: .9rem; }
+.bookButton { align-items: center; background: #d4af37; border: 1px solid #c39c24; border-radius: 4px; color: #2b1b38; cursor: pointer; display: inline-flex; font: 800 .68rem var(--font-body); gap: .4rem; justify-content: center; min-height: 2.4rem; padding: .45rem .6rem; white-space: nowrap; }
+.bookButton:hover:not(:disabled) { background: #e3c65c; }
+.bookButton:disabled { cursor: wait; opacity: .65; }
+.bookingCard { background: #fff; border: 1px solid rgba(212,175,55,.58); border-radius: 8px; box-shadow: 0 18px 50px rgba(43,27,56,.1); display: grid; gap: 1rem; margin-top: 1.4rem; padding: 1.4rem; }
+.bookingHeader { align-items: center; display: flex; justify-content: space-between; gap: 1rem; }
+.bookingHeader h2 { color: #2b1b38; font-family: var(--font-display); margin: 0; }
+.closeBooking { align-items: center; background: #fff; border: 1px solid #e1dbe6; border-radius: 50%; color: #2b1b38; cursor: pointer; display: inline-flex; font-size: 1.25rem; height: 2rem; justify-content: center; width: 2rem; }
+.bookingConfirmation { margin: 1.4rem auto 0; max-width: 45rem; }
+.bookingCard h2 { color: #2b1b38; font-family: var(--font-display); margin: 0; }
+.bookingCard form { display: grid; gap: .85rem; }
+.bookingCard :global(.ui-field) { font-size: .72rem; gap: .35rem; }
+.bookingCard :global(.ui-field input),.bookingCard textarea { border-radius: 5px; min-height: 2.9rem; }
+.bookingCard :global(.ui-field input:focus-visible),.bookingCard textarea:focus-visible { border-color: #c39c24; box-shadow: 0 0 0 3px rgba(212,175,55,.18); outline: none; }
+.bookingCard textarea { background: #fbfafc; border: 1px solid #e1dbe6; font: 400 .85rem/1.5 var(--font-body); padding: .7rem .8rem; resize: vertical; width: 100%; }
+.fareSummary { background: #faf8fb; border: 1px solid #e7e1ea; border-radius: 6px; display: grid; gap: .55rem; padding: .85rem 1rem; }
+.fareSummary p { align-items: center; display: flex; justify-content: space-between; margin: 0; }
+.fareSummary p:last-child { border-top: 1px solid #e7e1ea; color: #2b1b38; font-weight: 800; padding-top: .55rem; }
+.fareSummary span { color: #716a78; font-size: .72rem; }
+.fareSummary strong { color: #2b1b38; font-size: .78rem; }
+.passengerDetails { display: grid; gap: .8rem; }
+.passengerDetails h3 { color: #2b1b38; font-family: var(--font-display); font-size: 1.1rem; margin: .25rem 0 0; }
+.contactDetails { display: grid; gap: .85rem; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.passengerCard { border: 1px solid #e7e1ea; border-radius: 6px; display: grid; gap: .8rem; grid-template-columns: repeat(2,minmax(0,1fr)); margin: 0; min-width: 0; padding: 1rem; }
+.passengerCard legend { color: #2b1b38; font-size: .8rem; font-weight: 800; padding: 0 .35rem; text-transform: capitalize; }
+.passengerCard select { background: #fff; border: 1px solid #e1dbe6; border-radius: 5px; color: #2b1b38; font: 400 .85rem var(--font-body); min-height: 2.9rem; padding: .6rem .7rem; }
+.passengerCard select:focus-visible { border-color: #c39c24; box-shadow: 0 0 0 3px rgba(212,175,55,.18); outline: none; }
+.umrahTableWrap { border: 1px solid #ddd9e1; overflow-x: auto; }
+.umrahLayout { display: block; min-width: 0; }
+.umrahTable { border-collapse: collapse; min-width: 980px; text-align: left; width: 100%; }
+.umrahTable th,.umrahTable td { border: 1px solid #dedbe1; font-size: .72rem; padding: .72rem .75rem; vertical-align: middle; }
+.umrahTable thead tr:first-child { background: #f2f1f4; color: #2b1b38; }
+.umrahTable thead tr:first-child th { font-size: .83rem; }
+.umrahTable thead tr:nth-child(2) { background: #eeeaf1; color: #2b1b38; }
+.umrahTable thead tr:nth-child(2) th { font-size: .72rem; }
+.umrahTable tbody tr:hover { background: #fcfaf4; }
+.umrahTable tbody td:first-child { min-width: 155px; }
+.umrahAirline { color: #2b1b38; display: block; font-size: .8rem; }
+.umrahFlightCode { color: #716a78; display: block; font-size: .63rem; margin-top: .25rem; }
+.umrahSector { display: grid; gap: .22rem; min-width: 315px; padding: .2rem 0 .55rem; }
+.umrahSector + .umrahSector { border-top: 1px solid #eee9f1; padding-top: .55rem; }
+.umrahSector strong { color: #2b1b38; }
+.umrahSector span { color: #716a78; font-size: .66rem; white-space: nowrap; }
+.umrahFare { color: #2b1b38; display: block; font-size: .79rem; white-space: nowrap; }
+.umrahTable .bookButton { background: #2b1b38; border-color: #2b1b38; color: #fff; }
+.umrahTable .bookButton:hover:not(:disabled) { background: #493452; }
+.umrahTable .bookButton:disabled { opacity: .55; }
+.umrahPackageTable { border-collapse: collapse; min-width: 1180px; text-align: left; width: 100%; }
+.umrahPackageTable th,.umrahPackageTable td { border: 1px solid #dedbe1; font-size: .73rem; padding: .7rem; vertical-align: middle; }
+.umrahPackageTable thead tr:first-child { background: #f2f1f4; color: #2b1b38; }
+.umrahPackageTable thead tr:first-child th { font-size: .84rem; }
+.umrahPackageTable tbody tr:hover { background: #fcfaf4; }
+.packageAirline { display: grid; gap: .3rem; min-width: 190px; }
+.packageAirline img { height: 2rem; object-fit: contain; object-position: left; width: 4rem; }
+.packageAirline strong,.umrahPackageTable td > strong { color: #2b1b38; }
+.packageAirline span,.umrahPackageTable td > span,.umrahPackageTable td > small { color: #716a78; display: block; font-size: .68rem; margin-top: .2rem; }
+.umrahPackageTable td:nth-child(2) { min-width: 320px; }
+.packageFlightLine { color: #263b4b; font-size: .7rem; line-height: 1.65; margin-top: .45rem; }
+.packageFlightLine b { color: #357f7c; }
+.packageFlightLine span { color: #357f7c; }
+.packageInclusions { color: #716a78; display: block; font-size: .68rem; margin-top: .5rem; }
+.packageDate { color: #20813e !important; font-weight: 700; }
+.packageToggle { align-items: center; background: #1d3b50; border: 1px solid #1d3b50; border-radius: 5px; color: #fff; cursor: pointer; display: inline-flex; font: 700 .7rem var(--font-body); justify-content: center; min-height: 2.4rem; min-width: 9rem; padding: .5rem .7rem; white-space: nowrap; }
+.packageToggle:hover { background: #315a71; }
+.packageDetailsRow > td { background: #f8f8fa; padding: .55rem .7rem .8rem; }
+.packageHotelTableWrap { overflow-x: auto; }
+.packageHotelTable { border-collapse: collapse; min-width: 1050px; width: 100%; }
+.packageHotelTable th,.packageHotelTable td { border: 1px solid #dedbe1; font-size: .7rem; padding: .55rem .65rem; vertical-align: middle; }
+.packageHotelTable thead { background: #4baea8; color: #12363f; }
+.packageHotelTable thead th { color: #12363f; font-weight: 700; }
+.packageHotelTable tbody tr:nth-child(even) { background: #f3f5f7; }
+.packageHotelTable td:first-child { min-width: 180px; }
+.packageHotelTable td:first-child span,.packageHotelTable td:nth-child(2) a,.packageHotelTable td:nth-child(3) a { display: block; margin-top: .3rem; }
+.packageHotelTable td:nth-child(2),.packageHotelTable td:nth-child(3) { min-width: 140px; }
+.packageHotelTable td a:not(.bookButton) { color: #215575; font-size: .67rem; }
+.packageRoomRate { min-width: 130px; }
+.packageRoomRate strong { color: #263b4b; display: block; font-size: .73rem; margin-bottom: .35rem; white-space: nowrap; }
+.packageRoomRate > span { color: #716a78; display: block; font-size: .66rem; }
+.packageRoomRate .bookButton { justify-content: center; min-height: 2.25rem; width: 100%; }
+@media (max-width: 760px) { .bookButton { justify-content: space-between; min-height: 2.7rem; padding-inline: .8rem; } }
+@media (max-width: 600px) { .passengerCard,.contactDetails { grid-template-columns: 1fr; } .passengerCard { padding: .8rem; } }

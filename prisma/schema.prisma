@@ -1,0 +1,443 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  CUSTOMER
+  PARTNER
+  ADMIN
+  STAFF
+}
+
+enum UserStatus {
+  ACTIVE
+  INACTIVE
+  SUSPENDED
+  PENDING_VERIFICATION
+}
+
+enum PartnerStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  SUSPENDED
+}
+
+enum PartnerRequestStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum PackageType {
+  UMRAH
+  HOLIDAY
+  TOUR
+}
+
+enum PackageStatus {
+  DRAFT
+  ACTIVE
+  INACTIVE
+}
+
+enum PricingAudience {
+  B2C
+  B2B
+}
+
+enum PassengerType {
+  ADULT
+  CHILD
+  INFANT
+}
+
+enum PackageBookingStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+  COMPLETED
+}
+
+enum BookingType {
+  PACKAGE
+  TICKET
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+  COMPLETED
+}
+
+enum TicketStatus {
+  ACTIVE
+  INACTIVE
+}
+
+enum TicketCategory {
+  ONE_WAY_GROUP
+  UMRAH_GROUP
+  UMRAH_PACKAGE
+}
+
+enum PartnerBusinessType {
+  TRAVEL_AGENCY
+  TOUR_OPERATOR
+  CORPORATE
+  OTHER
+}
+
+enum MediaType {
+  IMAGE
+  VIDEO
+}
+
+enum NotificationChannel {
+  WHATSAPP
+  EMAIL
+  SMS
+}
+
+enum NotificationStatus {
+  PENDING
+  SENT
+  FAILED
+}
+
+model User {
+  id                    String           @id @default(uuid()) @db.Uuid
+  email                 String           @unique
+  phone                 String?          @unique
+  firstName             String
+  lastName              String
+  passwordHash          String
+  role                  UserRole         @default(CUSTOMER)
+  status                UserStatus       @default(PENDING_VERIFICATION)
+  emailVerifiedAt       DateTime?
+  lastLoginAt           DateTime?
+  customer              Customer?
+  partner               Partner?
+  bookings              Booking[]
+  partnerRequests       PartnerRequest[]  @relation("PartnerRequestUser")
+  reviewedPartnerRequests PartnerRequest[] @relation("PartnerRequestReviewer")
+  refreshSessions       RefreshSession[]
+  emailVerificationTokens EmailVerificationToken[]
+  createdAt             DateTime          @default(now())
+  updatedAt             DateTime          @updatedAt
+
+  @@index([role])
+  @@index([status])
+}
+
+model Customer {
+  id        String      @id @default(uuid()) @db.Uuid
+  userId    String      @unique @db.Uuid
+  user      User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  passengers Passenger[]
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+}
+
+model Partner {
+  id                 String              @id @default(uuid()) @db.Uuid
+  userId             String              @unique @db.Uuid
+  businessName       String
+  businessType       PartnerBusinessType
+  businessCity       String
+  businessPhone      String?
+  partnershipMessage String?
+  status             PartnerStatus        @default(PENDING)
+  user               User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  partnerRequests    PartnerRequest[]
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+
+  @@index([status])
+  @@index([businessCity])
+}
+
+model PartnerRequest {
+  id                 String               @id @default(uuid()) @db.Uuid
+  userId             String               @db.Uuid
+  partnerId          String?              @db.Uuid
+  businessName       String
+  businessType       PartnerBusinessType
+  city               String
+  partnershipMessage String?
+  idCardNumber       String?
+  idCardDocumentUrl  String?
+  status             PartnerRequestStatus @default(PENDING)
+  reviewedByUserId   String?              @db.Uuid
+  reviewedAt         DateTime?
+  rejectionReason    String?
+  user              User                 @relation("PartnerRequestUser", fields: [userId], references: [id], onDelete: Cascade)
+  reviewer          User?                @relation("PartnerRequestReviewer", fields: [reviewedByUserId], references: [id], onDelete: SetNull)
+  partner           Partner?             @relation(fields: [partnerId], references: [id], onDelete: SetNull)
+  createdAt         DateTime             @default(now())
+  updatedAt         DateTime             @updatedAt
+
+  @@index([status])
+  @@index([userId])
+  @@index([partnerId])
+}
+
+model RefreshSession {
+  id           String    @id @default(uuid()) @db.Uuid
+  userId       String    @db.Uuid
+  tokenHash    String    @unique
+  expiresAt    DateTime
+  revokedAt    DateTime?
+  replacedById String?   @db.Uuid
+  createdAt    DateTime  @default(now())
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@index([revokedAt])
+}
+
+model EmailVerificationToken {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @db.Uuid
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@index([usedAt])
+}
+
+model Passenger {
+  id                      String             @id @default(uuid()) @db.Uuid
+  customerId              String             @db.Uuid
+  firstName               String
+  lastName                String
+  passengerType           PassengerType @default(ADULT)
+  dateOfBirth             DateTime?
+  gender                  String?
+  nationality             String?
+  passportNumberEncrypted String?
+  passportExpiry          DateTime?
+  documentMetadata        Json?
+  customer                Customer           @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  bookingPassengers       BookingPassenger[]
+  createdAt               DateTime           @default(now())
+  updatedAt               DateTime           @updatedAt
+
+  @@index([customerId])
+}
+
+model Package {
+  id            String           @id @default(uuid()) @db.Uuid
+  slug          String           @unique
+  name          String
+  packageType   PackageType
+  destination   String
+  durationDays  Int
+  startDate     DateTime?
+  endDate       DateTime?
+  daysInMakkah  Int?
+  daysInMadinah Int?
+  makkahHotel   String?
+  madinahHotel  String?
+  description   String?
+  travelDetails Json?
+  status        PackageStatus    @default(DRAFT)
+  featured      Boolean          @default(false)
+  media         PackageMedia[]
+  pricing       PackagePricing[]
+  bookings      Booking[]
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+
+  @@index([packageType])
+  @@index([status])
+  @@index([destination])
+  @@index([featured])
+  @@index([startDate])
+}
+
+model Ticket {
+  id          String       @id @default(uuid()) @db.Uuid
+  category    TicketCategory @default(ONE_WAY_GROUP)
+  fromCity    String
+  toCity      String
+  flightName  String
+  flightNumber String
+  travelDate  DateTime
+  departureTime String?
+  arrivalTime String?
+  returnFlightNumber String?
+  returnTravelDate DateTime?
+  returnDepartureTime String?
+  returnArrivalTime String?
+  durationDays Int?
+  baggageAllowance String?
+  totalSeats Int?
+  availableSeats Int?
+  planNumber  String
+  currency    String
+  b2cPrice    Decimal      @db.Decimal(12, 2)
+  b2bPrice    Decimal      @db.Decimal(12, 2)
+  travelDetails Json?
+  status      TicketStatus @default(ACTIVE)
+  bookings    Booking[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  @@index([fromCity])
+  @@index([toCity])
+  @@index([travelDate])
+  @@index([status])
+  @@index([category, status, travelDate])
+}
+
+model PackagePricing {
+  id          String          @id @default(uuid()) @db.Uuid
+  packageId   String          @db.Uuid
+  audience    PricingAudience
+  adultPrice  Decimal         @db.Decimal(12, 2)
+  childPrice  Decimal         @db.Decimal(12, 2)
+  infantPrice Decimal         @db.Decimal(12, 2)
+  currency    String          @default("PKR")
+  package     Package         @relation(fields: [packageId], references: [id], onDelete: Cascade)
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+
+  @@unique([packageId, audience])
+  @@index([audience])
+}
+
+model PackageMedia {
+  id        String    @id @default(uuid()) @db.Uuid
+  packageId String    @db.Uuid
+  type      MediaType
+  url       String
+  altText   String?
+  sortOrder Int       @default(0)
+  isCover   Boolean   @default(false)
+  package   Package   @relation(fields: [packageId], references: [id], onDelete: Cascade)
+  createdAt DateTime  @default(now())
+
+  @@index([packageId])
+  @@index([isCover])
+}
+
+enum HotelStatus {
+  DRAFT
+  ACTIVE
+  INACTIVE
+}
+
+model Hotel {
+  id            String      @id @default(uuid()) @db.Uuid
+  slug          String      @unique
+  name          String
+  city          String
+  country       String
+  address       String?
+  stars         Int         @default(3)
+  description   String?
+  nightlyPrice Decimal     @db.Decimal(12, 2)
+  partnerPrice  Decimal     @db.Decimal(12, 2)
+  currency      String      @default("PKR")
+  status        HotelStatus @default(DRAFT)
+  featured      Boolean     @default(false)
+  media         HotelMedia[]
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  @@index([status])
+  @@index([city])
+  @@index([featured])
+}
+
+model HotelMedia {
+  id        String   @id @default(uuid()) @db.Uuid
+  hotelId   String   @db.Uuid
+  type      MediaType
+  url       String
+  altText   String?
+  sortOrder Int      @default(0)
+  isCover   Boolean  @default(false)
+  hotel     Hotel    @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@index([hotelId])
+  @@index([isCover])
+}
+
+model Booking {
+  id                 String               @id @default(uuid()) @db.Uuid
+  userId             String               @db.Uuid
+  packageId          String?              @db.Uuid
+  ticketId           String?              @db.Uuid
+  type               BookingType
+  status             BookingStatus        @default(PENDING)
+  currency           String?
+  totalAmount        Decimal?             @db.Decimal(12, 2)
+  notes              String?
+  ticketNumber       String?
+  pnr                String?
+  contactName        String?
+  contactEmail       String?
+  contactPhone       String?
+  adultCount         Int?
+  childCount         Int?
+  packageStatus      PackageBookingStatus?
+  idempotencyKey     String?              @unique
+  user               User                 @relation(fields: [userId], references: [id], onDelete: Restrict)
+  package            Package?             @relation(fields: [packageId], references: [id], onDelete: Restrict)
+  ticket             Ticket?              @relation(fields: [ticketId], references: [id], onDelete: Restrict)
+  passengers         BookingPassenger[]
+  createdAt          DateTime             @default(now())
+  updatedAt          DateTime             @updatedAt
+
+  @@index([userId])
+  @@index([packageId])
+  @@index([ticketId])
+  @@index([type])
+  @@index([status])
+}
+
+model BookingPassenger {
+  id          String  @id @default(uuid()) @db.Uuid
+  bookingId   String  @db.Uuid
+  passengerId String  @db.Uuid
+  booking     Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  passenger   Passenger @relation(fields: [passengerId], references: [id], onDelete: Restrict)
+
+  @@unique([bookingId, passengerId])
+  @@index([bookingId])
+  @@index([passengerId])
+}
+
+model Notification {
+  id        String               @id @default(uuid()) @db.Uuid
+  userId    String?              @db.Uuid
+  channel   NotificationChannel
+  status    NotificationStatus   @default(PENDING)
+  recipient String
+  subject   String?
+  message   String
+  metadata  Json?
+  sentAt    DateTime?
+  failedAt  DateTime?
+  error     String?
+  createdAt DateTime             @default(now())
+
+  @@index([userId])
+  @@index([status])
+  @@index([channel])
+  @@index([createdAt])
+}
